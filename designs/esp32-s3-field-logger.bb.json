@@ -1,0 +1,238 @@
+{
+  "version": 2,
+  "name": "esp32-s3-field-logger",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "top",
+      "splitRails": false
+    },
+    {
+      "size": "full",
+      "rails": "bottom",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32-s3-devkitc-1",
+      "at": "e4",
+      "rotation": 0,
+      "props": {
+        "power": "usb",
+        "module": "N8R8",
+        "revision": "v1.1"
+      }
+    },
+    {
+      "id": "U2",
+      "type": "bme280-3v3",
+      "at": "e30",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "U3",
+      "type": "ssd1306-oled",
+      "at": "e41",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "U4",
+      "type": "gps-neo6m",
+      "at": "2:f29",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "SW1",
+      "type": "button",
+      "at": "2:e39",
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "at": "2:e7",
+      "rotation": 0,
+      "props": {
+        "ohms": 330
+      },
+      "to": "2:f7"
+    },
+    {
+      "id": "D1",
+      "type": "led",
+      "at": "2:g7",
+      "rotation": 0,
+      "props": {
+        "color": "green"
+      },
+      "to": "2:g8"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "at": "2:e11",
+      "rotation": 0,
+      "props": {
+        "ohms": 330
+      },
+      "to": "2:f11"
+    },
+    {
+      "id": "D2",
+      "type": "led",
+      "at": "2:g11",
+      "rotation": 0,
+      "props": {
+        "color": "red"
+      },
+      "to": "2:g12"
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "from": "a4",
+      "to": "T+4",
+      "color": "orange"
+    },
+    {
+      "id": "W2",
+      "from": "T+2",
+      "to": "2:B+2",
+      "color": "orange"
+    },
+    {
+      "id": "W3",
+      "from": "a25",
+      "to": "T-25",
+      "color": "black"
+    },
+    {
+      "id": "W4",
+      "from": "2:e4",
+      "to": "2:B-4",
+      "color": "black"
+    },
+    {
+      "id": "W5",
+      "from": "a30",
+      "to": "T+30",
+      "color": "orange"
+    },
+    {
+      "id": "W6",
+      "from": "a31",
+      "to": "T-31",
+      "color": "black"
+    },
+    {
+      "id": "W7",
+      "from": "a34",
+      "to": "T+34",
+      "color": "orange"
+    },
+    {
+      "id": "W8",
+      "from": "a35",
+      "to": "T-35",
+      "color": "black"
+    },
+    {
+      "id": "W9",
+      "from": "a41",
+      "to": "T-41",
+      "color": "black"
+    },
+    {
+      "id": "W10",
+      "from": "a42",
+      "to": "T+42",
+      "color": "orange"
+    },
+    {
+      "id": "W11",
+      "from": "b22",
+      "to": "b32",
+      "color": "yellow"
+    },
+    {
+      "id": "W12",
+      "from": "c23",
+      "to": "b33",
+      "color": "blue"
+    },
+    {
+      "id": "W13",
+      "from": "a32",
+      "to": "b43",
+      "color": "yellow"
+    },
+    {
+      "id": "W14",
+      "from": "a33",
+      "to": "b44",
+      "color": "blue"
+    },
+    {
+      "id": "W15",
+      "from": "2:j29",
+      "to": "2:B+29",
+      "color": "orange"
+    },
+    {
+      "id": "W16",
+      "from": "2:j32",
+      "to": "2:B-32",
+      "color": "black"
+    },
+    {
+      "id": "W17",
+      "from": "2:e20",
+      "to": "2:j30",
+      "color": "purple"
+    },
+    {
+      "id": "W18",
+      "from": "2:e21",
+      "to": "2:i31",
+      "color": "white"
+    },
+    {
+      "id": "W19",
+      "from": "2:c19",
+      "to": "2:c39",
+      "color": "green"
+    },
+    {
+      "id": "W20",
+      "from": "2:j41",
+      "to": "2:B-41",
+      "color": "black"
+    },
+    {
+      "id": "W21",
+      "from": "2:j8",
+      "to": "2:B-8",
+      "color": "black"
+    },
+    {
+      "id": "W22",
+      "from": "2:j12",
+      "to": "2:B-12",
+      "color": "black"
+    }
+  ],
+  "nextWire": 23
+}

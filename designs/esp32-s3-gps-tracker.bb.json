@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "name": "esp32s3-gps",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "both",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32-s3-devkitc-1",
+      "at": "b5",
+      "rotation": 0,
+      "props": {
+        "power": "usb",
+        "module": "N8R8",
+        "revision": "v1.1"
+      }
+    },
+    {
+      "id": "U2",
+      "type": "gps-neo6m",
+      "at": "c36",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "W2",
+      "from": "a26",
+      "to": "a39",
+      "color": "black"
+    },
+    {
+      "id": "W3",
+      "from": "T+36",
+      "to": "a36",
+      "color": "red"
+    },
+    {
+      "id": "W4",
+      "from": "a5",
+      "to": "T+5",
+      "color": "red"
+    },
+    {
+      "id": "W5",
+      "from": "a38",
+      "to": "a15",
+      "color": "white"
+    },
+    {
+      "id": "W6",
+      "from": "a37",
+      "to": "a14",
+      "color": "purple"
+    }
+  ],
+  "nextWire": 7
+}

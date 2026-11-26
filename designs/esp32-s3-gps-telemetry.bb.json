@@ -1,0 +1,122 @@
+{
+  "version": 2,
+  "name": "s1",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "top",
+      "splitRails": false
+    },
+    {
+      "size": "full",
+      "rails": "bottom",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32-s3-devkitc-1",
+      "at": "e5",
+      "rotation": 0,
+      "props": {
+        "power": "usb",
+        "module": "N8R8",
+        "revision": "v1.1"
+      }
+    },
+    {
+      "id": "U2",
+      "type": "bme280-3v3",
+      "at": "c35",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "U3",
+      "type": "gps-neo6m",
+      "at": "c45",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "from": "a26",
+      "to": "T-26",
+      "color": "black"
+    },
+    {
+      "id": "W2",
+      "from": "T-36",
+      "to": "a36",
+      "color": "black"
+    },
+    {
+      "id": "W3",
+      "from": "T-48",
+      "to": "a48",
+      "color": "black"
+    },
+    {
+      "id": "W4",
+      "from": "T+35",
+      "to": "a35",
+      "color": "orange"
+    },
+    {
+      "id": "W5",
+      "from": "T+45",
+      "to": "a45",
+      "color": "orange"
+    },
+    {
+      "id": "W6",
+      "from": "a5",
+      "to": "T+5",
+      "color": "orange"
+    },
+    {
+      "id": "W7",
+      "from": "a38",
+      "to": "a16",
+      "color": "blue"
+    },
+    {
+      "id": "W8",
+      "from": "a37",
+      "to": "a19",
+      "color": "yellow"
+    },
+    {
+      "id": "W9",
+      "from": "b39",
+      "to": "b35",
+      "color": "orange"
+    },
+    {
+      "id": "W10",
+      "from": "b40",
+      "to": "b36",
+      "color": "black"
+    },
+    {
+      "id": "W11",
+      "from": "a47",
+      "to": "a15",
+      "color": "white"
+    },
+    {
+      "id": "W12",
+      "from": "a46",
+      "to": "a14",
+      "color": "purple"
+    }
+  ],
+  "nextWire": 13
+}

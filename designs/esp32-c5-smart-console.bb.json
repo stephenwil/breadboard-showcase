@@ -1,0 +1,189 @@
+{
+  "version": 2,
+  "name": "ESP32-C5 Smart Sensor & Status Console",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "top",
+      "splitRails": false
+    },
+    {
+      "size": "full",
+      "rails": "bottom",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32-c5-devkitc-1",
+      "at": "e4",
+      "rotation": 0,
+      "props": {
+        "power": "usb",
+        "psram": "no"
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "at": "c24",
+      "rotation": 0,
+      "props": {
+        "ohms": 330
+      },
+      "to": "c28"
+    },
+    {
+      "id": "D1",
+      "type": "led",
+      "at": "b28",
+      "rotation": 0,
+      "props": {
+        "color": "green"
+      },
+      "to": "b30"
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "at": "d34",
+      "rotation": 0,
+      "props": {
+        "ohms": 330
+      },
+      "to": "d38"
+    },
+    {
+      "id": "D2",
+      "type": "led",
+      "at": "c38",
+      "rotation": 0,
+      "props": {
+        "color": "blue"
+      },
+      "to": "c40"
+    },
+    {
+      "id": "SW1",
+      "type": "button",
+      "at": "e44",
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "U2",
+      "type": "bme280-3v3",
+      "at": "2:f31",
+      "rotation": 180,
+      "props": {
+        "order": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "from": "a4",
+      "to": "T+4",
+      "color": "orange"
+    },
+    {
+      "id": "W2",
+      "from": "a18",
+      "to": "T-18",
+      "color": "black"
+    },
+    {
+      "id": "W3",
+      "from": "T+2",
+      "to": "2:B+2",
+      "color": "orange"
+    },
+    {
+      "id": "W4",
+      "from": "T-1",
+      "to": "2:B-1",
+      "color": "black"
+    },
+    {
+      "id": "W5",
+      "from": "2:e4",
+      "to": "2:B-4",
+      "color": "black"
+    },
+    {
+      "id": "W6",
+      "from": "b14",
+      "to": "b24",
+      "color": "green"
+    },
+    {
+      "id": "W7",
+      "from": "a30",
+      "to": "T-30",
+      "color": "black"
+    },
+    {
+      "id": "W8",
+      "from": "c13",
+      "to": "c34",
+      "color": "blue"
+    },
+    {
+      "id": "W9",
+      "from": "a40",
+      "to": "T-40",
+      "color": "black"
+    },
+    {
+      "id": "W10",
+      "from": "d10",
+      "to": "d44",
+      "color": "purple"
+    },
+    {
+      "id": "W11",
+      "from": "a46",
+      "to": "T-46",
+      "color": "black"
+    },
+    {
+      "id": "W12",
+      "from": "2:j31",
+      "to": "2:B+31",
+      "color": "orange"
+    },
+    {
+      "id": "W13",
+      "from": "2:j30",
+      "to": "2:B-30",
+      "color": "black"
+    },
+    {
+      "id": "W14",
+      "from": "2:e11",
+      "to": "2:i11",
+      "color": "yellow"
+    },
+    {
+      "id": "W15",
+      "from": "2:j11",
+      "to": "2:j28",
+      "color": "yellow"
+    },
+    {
+      "id": "W16",
+      "from": "2:e12",
+      "to": "2:h12",
+      "color": "white"
+    },
+    {
+      "id": "W17",
+      "from": "2:i12",
+      "to": "2:i29",
+      "color": "white"
+    }
+  ],
+  "nextWire": 18
+}

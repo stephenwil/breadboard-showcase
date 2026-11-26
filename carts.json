@@ -1,0 +1,431 @@
+[
+  {
+    "id": "esp32-s3-field-logger",
+    "title": "ESP32-S3 Field Environmental & GPS Logger",
+    "author": "Breadboard Bench MCP",
+    "mcu": "ESP32-S3",
+    "category": "Multi-Sensor & Telemetry",
+    "tags": [
+      "esp32-s3",
+      "joined-pair",
+      "bme280",
+      "oled",
+      "gps",
+      "button",
+      "led",
+      "mcp-agent"
+    ],
+    "description": "Full field logger on two joined breadboards: USB-powered ESP32-S3-DevKitC-1 sharing an I²C bus between a 3.3 V BME280 and SSD1306 OLED, a u-blox NEO-6M GPS on UART1, a tactile mode button, and dual green/red status LEDs with 330 Ω resistors — routed with zero wire crossings and zero electrical warnings.",
+    "featured": true,
+    "featuredRank": 1,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/esp32-s3-field-logger.bb.json",
+    "pictureFile": "designs/esp32-s3-field-logger.bb.png",
+    "stats": {
+      "boards": 2,
+      "joined": false,
+      "parts": 9,
+      "wires": 22,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 1,
+      "jsonSizeBytes": 3839,
+      "pngSizeBytes": 144249
+    },
+    "partsList": [
+      {
+        "id": "U1",
+        "type": "esp32-s3-devkitc-1",
+        "name": "ESP32-S3",
+        "at": "e4",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "bme280-3v3",
+        "name": "BME280",
+        "at": "e30",
+        "to": null
+      },
+      {
+        "id": "U3",
+        "type": "ssd1306-oled",
+        "name": "OLED",
+        "at": "e41",
+        "to": null
+      },
+      {
+        "id": "U4",
+        "type": "gps-neo6m",
+        "name": "GPS",
+        "at": "2:f29",
+        "to": null
+      },
+      {
+        "id": "SW1",
+        "type": "button",
+        "name": "Button",
+        "at": "2:e39",
+        "to": null
+      },
+      {
+        "id": "R1",
+        "type": "resistor",
+        "name": "R",
+        "at": "2:e7",
+        "to": "2:f7"
+      },
+      {
+        "id": "D1",
+        "type": "led",
+        "name": "LED",
+        "at": "2:g7",
+        "to": "2:g8"
+      },
+      {
+        "id": "R2",
+        "type": "resistor",
+        "name": "R",
+        "at": "2:e11",
+        "to": "2:f11"
+      },
+      {
+        "id": "D2",
+        "type": "led",
+        "name": "LED",
+        "at": "2:g11",
+        "to": "2:g12"
+      }
+    ],
+    "firmwareHints": [
+      "U1 I²C bus: Wire.begin(14, 13); U2 BME280 at 0x76 (SDO tied to ground); U3 OLED at 0x3C (some modules use 0x3D).",
+      "U1 UART for U4 GPS: Serial1.begin(9600, SERIAL_8N1, 21, 47); (RX pin, then TX pin).",
+      "SW1 pulls U1 GPIO48 to ground when pressed: use pinMode(48, INPUT_PULLUP) and read LOW as pressed."
+    ]
+  },
+  {
+    "id": "esp32-c5-smart-console",
+    "title": "ESP32-C5 Smart Sensor & Status Console",
+    "author": "Breadboard Bench MCP",
+    "mcu": "ESP32-C5",
+    "category": "Sensors & I²C",
+    "tags": [
+      "esp32-c5",
+      "joined-pair",
+      "bme280",
+      "button",
+      "led",
+      "mcp-agent"
+    ],
+    "description": "Dual-band Wi-Fi 6 ESP32-C5-DevKitC-1 wired on a joined pair with a 3.3 V BME280 on GPIO4/GPIO5, a pull-up tactile trigger button on GPIO6, and green/blue indicator LEDs with 330 Ω current-limiting resistors. All 17 jumpers run straight with zero crossings and zero wires over parts.",
+    "featured": true,
+    "featuredRank": 2,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/esp32-c5-smart-console.bb.json",
+    "pictureFile": "designs/esp32-c5-smart-console.bb.png",
+    "stats": {
+      "boards": 2,
+      "joined": false,
+      "parts": 7,
+      "wires": 17,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 0,
+      "jsonSizeBytes": 3039,
+      "pngSizeBytes": 140394
+    },
+    "partsList": [
+      {
+        "id": "U1",
+        "type": "esp32-c5-devkitc-1",
+        "name": "ESP32-C5",
+        "at": "e4",
+        "to": null
+      },
+      {
+        "id": "R1",
+        "type": "resistor",
+        "name": "R",
+        "at": "c24",
+        "to": "c28"
+      },
+      {
+        "id": "D1",
+        "type": "led",
+        "name": "LED",
+        "at": "b28",
+        "to": "b30"
+      },
+      {
+        "id": "R2",
+        "type": "resistor",
+        "name": "R",
+        "at": "d34",
+        "to": "d38"
+      },
+      {
+        "id": "D2",
+        "type": "led",
+        "name": "LED",
+        "at": "c38",
+        "to": "c40"
+      },
+      {
+        "id": "SW1",
+        "type": "button",
+        "name": "Button",
+        "at": "e44",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "bme280-3v3",
+        "name": "BME280",
+        "at": "2:f31",
+        "to": null
+      }
+    ],
+    "firmwareHints": [
+      "U1 I²C bus: Wire.begin(4, 5); U2 BME280 at 0x76 or 0x77 (depends on the board; run an I²C scan).",
+      "SW1 pulls U1 GPIO6 to ground when pressed: use pinMode(6, INPUT_PULLUP) and read LOW as pressed."
+    ]
+  },
+  {
+    "id": "esp32-weather-display",
+    "title": "Classic ESP32 Weather Display",
+    "author": "Breadboard Bench MCP",
+    "mcu": "ESP32-DevKitC V4",
+    "category": "Displays & I²C",
+    "tags": [
+      "esp32-v4",
+      "joined-pair",
+      "bme280",
+      "oled",
+      "i2c",
+      "mcp-agent"
+    ],
+    "description": "Classic ESP32-DevKitC V4 driving both a BME280 environmental sensor and an SSD1306 0.96 in OLED display over a shared I²C bus on GPIO21/GPIO22, cleanly laid out across a joined breadboard pair with USB power and zero wire crossings.",
+    "featured": true,
+    "featuredRank": 3,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/esp32-weather-display.bb.json",
+    "pictureFile": "designs/esp32-weather-display.bb.png",
+    "stats": {
+      "boards": 2,
+      "joined": false,
+      "parts": 3,
+      "wires": 10,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 4,
+      "jsonSizeBytes": 1744,
+      "pngSizeBytes": 111856
+    },
+    "partsList": [
+      {
+        "id": "U1",
+        "type": "esp32-devkitc-v4",
+        "name": "ESP32",
+        "at": "e3",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "bme280-3v3",
+        "name": "BME280",
+        "at": "2:c28",
+        "to": null
+      },
+      {
+        "id": "U3",
+        "type": "ssd1306-oled",
+        "name": "OLED",
+        "at": "2:c40",
+        "to": null
+      }
+    ],
+    "firmwareHints": [
+      "U1 I²C bus: Wire.begin(21, 22); U2 BME280 at 0x76 or 0x77 (depends on the board; run an I²C scan); U3 OLED at 0x3C (some modules use 0x3D)."
+    ]
+  },
+  {
+    "id": "esp32-s3-bme280-mb102",
+    "title": "ESP32-S3 + BME280 with MB102 Bench Supply",
+    "author": "Breadboard Bench",
+    "mcu": "ESP32-S3",
+    "category": "Power & Single Board",
+    "tags": [
+      "esp32-s3",
+      "single-board",
+      "mb102",
+      "bme280",
+      "i2c"
+    ],
+    "description": "Single full-size breadboard powered by an MB102 dual-rail supply module (3.3 V on top rails, 5 V on bottom rails) feeding an ESP32-S3-DevKitC-1 via its 5V pin and a 3.3 V-only BME280 breakout via the regulated 3.3 V rail.",
+    "featured": false,
+    "featuredRank": 4,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/esp32-s3-bme280-mb102.bb.json",
+    "pictureFile": "designs/esp32-s3-bme280-mb102.bb.png",
+    "stats": {
+      "boards": 1,
+      "joined": false,
+      "parts": 3,
+      "wires": 8,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 6,
+      "jsonSizeBytes": 1492,
+      "pngSizeBytes": 100655
+    },
+    "partsList": [
+      {
+        "id": "PS1",
+        "type": "mb102-power",
+        "name": "PSU",
+        "at": "1",
+        "to": null
+      },
+      {
+        "id": "U1",
+        "type": "esp32-s3-devkitc-1",
+        "name": "ESP32-S3",
+        "at": "a8",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "bme280-3v3",
+        "name": "BME280",
+        "at": "i38",
+        "to": null
+      }
+    ],
+    "firmwareHints": [
+      "U1 I²C bus: Wire.begin(1, 2); U2 BME280 at 0x76 (SDO tied to ground)."
+    ]
+  },
+  {
+    "id": "esp32-s3-gps-telemetry",
+    "title": "ESP32-S3 GPS & BME280 Telemetry Node",
+    "author": "Breadboard Bench MCP",
+    "mcu": "ESP32-S3",
+    "category": "GPS & UART",
+    "tags": [
+      "esp32-s3",
+      "joined-pair",
+      "gps",
+      "bme280",
+      "uart",
+      "i2c",
+      "mcp-agent"
+    ],
+    "description": "Outdoor telemetry prototype pairing an ESP32-S3-DevKitC-1 with both a u-blox NEO-6M GPS module on crossed UART pins and a 3.3 V BME280 sensor on I²C across two joined breadboards, with color-coded power rails and zero crossings.",
+    "featured": false,
+    "featuredRank": 5,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/esp32-s3-gps-telemetry.bb.json",
+    "pictureFile": "designs/esp32-s3-gps-telemetry.bb.png",
+    "stats": {
+      "boards": 2,
+      "joined": false,
+      "parts": 3,
+      "wires": 12,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 10,
+      "jsonSizeBytes": 1908,
+      "pngSizeBytes": 100025
+    },
+    "partsList": [
+      {
+        "id": "U1",
+        "type": "esp32-s3-devkitc-1",
+        "name": "ESP32-S3",
+        "at": "e5",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "bme280-3v3",
+        "name": "BME280",
+        "at": "c35",
+        "to": null
+      },
+      {
+        "id": "U3",
+        "type": "gps-neo6m",
+        "name": "GPS",
+        "at": "c45",
+        "to": null
+      }
+    ],
+    "firmwareHints": [
+      "U1 I²C bus: Wire.begin(8, 9); U2 BME280 at 0x76 (SDO tied to ground).",
+      "U1 UART for U3 GPS: Serial1.begin(9600, SERIAL_8N1, 18, 17); (RX pin, then TX pin)."
+    ]
+  },
+  {
+    "id": "esp32-s3-gps-tracker",
+    "title": "Compact ESP32-S3 GPS Tracker",
+    "author": "Breadboard Bench MCP",
+    "mcu": "ESP32-S3",
+    "category": "GPS & UART",
+    "tags": [
+      "esp32-s3",
+      "single-board",
+      "gps",
+      "uart",
+      "minimal",
+      "mcp-agent"
+    ],
+    "description": "Minimal 5-wire GPS receiver on a single breadboard: USB-powered ESP32-S3-DevKitC-1 wired directly to a NEO-6M GPS breakout with crossed TX/RX UART pins and clean 3.3 V / GND distribution — ideal starter circuit for testing NMEA parsing.",
+    "featured": false,
+    "featuredRank": 6,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/esp32-s3-gps-tracker.bb.json",
+    "pictureFile": "designs/esp32-s3-gps-tracker.bb.png",
+    "stats": {
+      "boards": 1,
+      "joined": false,
+      "parts": 2,
+      "wires": 5,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 4,
+      "jsonSizeBytes": 1014,
+      "pngSizeBytes": 73499
+    },
+    "partsList": [
+      {
+        "id": "U1",
+        "type": "esp32-s3-devkitc-1",
+        "name": "ESP32-S3",
+        "at": "b5",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "gps-neo6m",
+        "name": "GPS",
+        "at": "c36",
+        "to": null
+      }
+    ],
+    "firmwareHints": [
+      "U1 UART for U2 GPS: Serial1.begin(9600, SERIAL_8N1, 18, 17); (RX pin, then TX pin)."
+    ]
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "name": "ESP32-S3 + BME280 + MB102",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "both",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "PS1",
+      "type": "mb102-power",
+      "at": "1",
+      "rotation": 0,
+      "props": {
+        "top": "3V3",
+        "bottom": "3V3"
+      }
+    },
+    {
+      "id": "U1",
+      "type": "esp32-s3-devkitc-1",
+      "at": "a8",
+      "rotation": 0,
+      "props": {
+        "power": "usb",
+        "module": "N8R8",
+        "revision": "v1.1"
+      }
+    },
+    {
+      "id": "U2",
+      "type": "bme280-3v3",
+      "at": "i38",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "W2",
+      "from": "j11",
+      "to": "j41",
+      "color": "blue"
+    },
+    {
+      "id": "W3",
+      "from": "j12",
+      "to": "j40",
+      "color": "yellow"
+    },
+    {
+      "id": "W4",
+      "from": "j8",
+      "to": "B-8",
+      "color": "black"
+    },
+    {
+      "id": "W5",
+      "from": "j38",
+      "to": "B+38",
+      "color": "orange"
+    },
+    {
+      "id": "W6",
+      "from": "j39",
+      "to": "B-39",
+      "color": "black"
+    },
+    {
+      "id": "W7",
+      "from": "j42",
+      "to": "B+42",
+      "color": "orange"
+    },
+    {
+      "id": "W8",
+      "from": "j43",
+      "to": "B-43",
+      "color": "black"
+    },
+    {
+      "id": "W9",
+      "from": "T-50",
+      "to": "B-50",
+      "color": "black"
+    }
+  ],
+  "nextWire": 10
+}

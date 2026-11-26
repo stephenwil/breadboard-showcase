@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breadboard Bench Showcase: circuit carts</title>
+<meta name="description" content="Breadboard layouts designed with the Breadboard Bench MCP server. Open each one in a browser bench, trace nets, run the checks, and download it as a .bb.png picture cart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mat:#B7C6C2; --mat-dot:rgba(25,45,45,.11); --ink:#1B2829; --ink-soft:#4A5C5D;
+  --panel:#E6ECEA; --panel-line:#C2CDCA; --copper:#A65D27; --ok:#2E7D46; --err:#B3261E; --warn:#9A6200;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --mat:#1D2B2C; --mat-dot:rgba(255,255,255,.05); --ink:#E2EAE8; --ink-soft:#9DAFAD;
+    --panel:#263738; --panel-line:#3A5052; --copper:#D88A4C; --ok:#6CC58A; --err:#FF8A80; --warn:#F2B54A; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--mat);background-image:radial-gradient(var(--mat-dot) 1px,transparent 1.3px);background-size:14px 14px;color:var(--ink);font-family:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+a{color:var(--copper)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;gap:14px;padding:18px 0 8px;flex-wrap:wrap}
+.brand{font-family:'Barlow Semi Condensed',sans-serif;font-size:1.35rem;letter-spacing:.02em;margin:0}
+.brand span{color:var(--copper)}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:.92rem;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--panel-line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--copper)}
+.btn.primary{background:var(--copper);border-color:var(--copper);color:#FFF8F2}
+.hero{padding:26px 0 18px}
+.hero h1{font-family:'Barlow Semi Condensed',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px;max-width:22ch}
+.hero p{max-width:68ch;color:var(--ink-soft);margin:0 0 14px;font-size:1.05rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:.82rem;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--panel-line);color:var(--ink-soft)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 14px}
+.toolbar input,.toolbar select{font:inherit;font-size:.95rem;padding:7px 12px;border-radius:999px;border:1px solid var(--panel-line);background:var(--panel);color:var(--ink)}
+.toolbar input{flex:1;min-width:200px}
+.count{color:var(--ink-soft);font-size:.9rem;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding-bottom:28px}
+.card{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{display:block;background:#C9D3D0;aspect-ratio:16/9;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .2s}
+.card:hover .thumb img{transform:scale(1.03)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:1.08rem;margin:0;line-height:1.3}
+.sub{font-size:.84rem;color:var(--ink-soft);margin:0}
+.desc{font-size:.92rem;margin:0;color:var(--ink)}
+.stats{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}
+.stat{padding:2px 8px;border-radius:6px;border:1px solid var(--panel-line);color:var(--ink-soft)}
+.stat.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.stat.bad{color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,transparent)}
+.stat.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.75rem;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--copper) 13%,transparent);color:var(--copper)}
+details{font-size:.86rem}
+details summary{cursor:pointer;color:var(--ink-soft)}
+details ul{margin:6px 0 0;padding-left:18px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.actions .btn{font-size:.85rem;padding:5px 11px}
+section.how{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;padding:18px 22px;margin:8px 0 28px}
+section.how h2{font-family:'Barlow Semi Condensed',sans-serif;margin:0 0 8px}
+section.how ol{margin:0;padding-left:20px}
+section.how code{background:var(--mat);padding:1px 5px;border-radius:4px;font-size:.88em}
+footer{color:var(--ink-soft);font-size:.86rem;padding:10px 0 30px}
+.drop-overlay{position:fixed;inset:0;background:rgba(20,32,33,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:60;pointer-events:none}
+.drop-overlay[hidden]{display:none}
+.drop-box{background:var(--panel);border:2px dashed var(--copper);border-radius:16px;padding:28px 36px;text-align:center}
+.drop-box h2{margin:0 0 4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;font-size:.93rem;opacity:0;transition:opacity .18s;pointer-events:none;z-index:70;max-width:min(92vw,560px)}
+.toast.show{opacity:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:30px}
+</style>
+</head>
+<body>
+<div class="drop-overlay" id="drop-overlay" hidden>
+  <div class="drop-box"><h2>Drop a .bb.png or .bb.json cart</h2><p>It opens in the browser bench</p></div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <p class="brand">Breadboard <span>Bench</span> Showcase</p>
+    <nav>
+      <a class="btn primary" href="./bench.html?blank=1">Open a blank bench</a>
+      <button class="btn" id="load-cart" type="button">Load a cart…</button>
+      <a class="btn" href="https://github.com/stephenwil/breadboard-bench" target="_blank" rel="noopener">MCP server on GitHub</a>
+    </nav>
+    <input type="file" id="cart-file" accept=".json,.png,application/json,image/png" hidden>
+  </header>
+
+  <section class="hero">
+    <h1>Breadboard layouts designed by an AI agent</h1>
+    <p>Claude laid out and wired every circuit here through the <a href="https://github.com/stephenwil/breadboard-bench">Breadboard Bench</a> MCP server, then checked it. Each one opens in a bench that runs in your browser with no backend. Hover over a hole to trace its net, read the checks, move parts and rewire. Every preview image is a <strong>.bb.png picture cart</strong>: the design JSON is stored inside the PNG, so you can drop the image back onto the bench to edit it again.</p>
+    <div class="pills">
+      <span class="pill">Runs in the browser</span>
+      <span class="pill">Electrical and layout checks</span>
+      <span class="pill">Lossless PNG picture carts</span>
+      <span class="pill">Pin data from manufacturer docs</span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search circuits, parts, tags…" aria-label="Search circuits">
+    <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+    <select id="mcu" aria-label="Filter by microcontroller"><option value="">All MCUs</option></select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="how">
+    <h2>Make your own</h2>
+    <ol>
+      <li>Clone <a href="https://github.com/stephenwil/breadboard-bench">breadboard-bench</a> and run <code>npm install</code> in it, then add it to Claude Code with <code>claude mcp add breadboard-bench -- node /path/to/breadboard-bench/src/server.js</code>.</li>
+      <li>Ask Claude for a circuit, for example <em>"ESP32-S3 with a BME280 and two status LEDs"</em>. It places parts, wires them, runs <code>check_design</code>, and uses <code>render_preview</code> to look at the layout and tidy it.</li>
+      <li>Export a <strong>PNG cart</strong> from the local viewer, or drop the <code>.bb.png</code> onto this page to open it here.</li>
+    </ol>
+  </section>
+
+  <footer>Designs and picture carts are built and checked by <code>scripts/build-carts.mjs</code> using the same model as the MCP server. Pin data comes from manufacturer documentation, and each part's description in the library cites its source.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { parseCartBytes } from './lib/cart.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
+
+let carts = [];
+try {
+  const r = await fetch('./carts.json');
+  carts = await r.json();
+} catch {
+  $('#grid').innerHTML = '<p class="empty">Could not load carts.json.</p>';
+}
+carts.sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+
+const fill = (sel, values) => {
+  for (const v of [...new Set(values)].sort()) sel.insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`);
+};
+fill($('#cat'), carts.map((c) => c.category).filter(Boolean));
+fill($('#mcu'), carts.map((c) => c.mcu).filter(Boolean));
+
+function card(c){
+  const s = c.stats || {};
+  const checks = s.errors ? `<span class="stat bad">${s.errors} error${s.errors > 1 ? 's' : ''}</span>`
+    : s.warnings ? `<span class="stat warn">${s.warnings} warning${s.warnings > 1 ? 's' : ''}</span>`
+    : '<span class="stat ok">Checks pass</span>';
+  const open = `./bench.html?cart=${encodeURIComponent(c.cartFile)}`;
+  const parts = (c.partsList || []).map((p) => `<li><strong>${esc(p.id)}</strong> ${esc(p.name)} <span class="sub">at ${esc(p.at)}${p.to ? `–${esc(p.to)}` : ''}</span></li>`).join('');
+  const hints = (c.firmwareHints || []).map((h) => `<li>${esc(h)}</li>`).join('');
+  return `<article class="card">
+    <a class="thumb" href="${open}" title="Open in the bench"><img src="${esc(c.pictureFile)}" alt="Breadboard layout: ${esc(c.title)}" loading="lazy"></a>
+    <div class="body">
+      <h2>${esc(c.title)}</h2>
+      <p class="sub">${esc(c.mcu)} · ${esc(c.category)} · by ${esc(c.author)}</p>
+      <p class="desc">${esc(c.description)}</p>
+      <div class="stats">
+        ${checks}
+        <span class="stat">${s.boards ?? 1} board${(s.boards ?? 1) > 1 ? 's' : ''}</span>
+        <span class="stat">${s.parts ?? 0} parts</span>
+        <span class="stat">${s.wires ?? 0} wires</span>
+        <span class="stat">${s.crossings ?? 0} crossings</span>
+      </div>
+      <div class="tags">${(c.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      ${parts ? `<details><summary>Parts (${c.partsList.length})</summary><ul>${parts}</ul></details>` : ''}
+      ${hints ? `<details><summary>Firmware notes</summary><ul>${hints}</ul></details>` : ''}
+      <div class="actions">
+        <a class="btn primary" href="${open}">Open in bench</a>
+        <a class="btn" href="${esc(c.pictureFile)}" download>PNG cart</a>
+        <a class="btn" href="${esc(c.cartFile)}" download>JSON</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const cat = $('#cat').value, mcu = $('#mcu').value;
+  const list = carts.filter((c) => {
+    if (cat && c.category !== cat) return false;
+    if (mcu && c.mcu !== mcu) return false;
+    if (!q) return true;
+    const hay = [c.title, c.description, c.mcu, c.category, ...(c.tags || []), ...(c.partsList || []).map((p) => `${p.name} ${p.type}`)].join(' ').toLowerCase();
+    return q.split(/\s+/).every((w) => hay.includes(w));
+  });
+  $('#grid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No circuits match.</p>';
+  $('#count').textContent = `${list.length} of ${carts.length} circuits`;
+}
+['#q', '#cat', '#mcu'].forEach((s) => $(s).addEventListener('input', render));
+render();
+
+// Dropped or picked carts are handed to the bench through sessionStorage.
+async function openFile(file){
+  try {
+    const design = parseCartBytes(new Uint8Array(await file.arrayBuffer()));
+    if (!design) throw new Error(`${file.name} has no Breadboard Bench design in it.`);
+    sessionStorage.setItem('bb-dropped-cart', JSON.stringify(design));
+    location.href = './bench.html?dropped=1';
+  } catch (err) {
+    toast(err?.message || `Could not read ${file.name}.`);
+  }
+}
+$('#load-cart').onclick = () => $('#cart-file').click();
+$('#cart-file').addEventListener('change', (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) openFile(f); });
+
+let depth = 0;
+const hasFiles = (e) => Array.from(e.dataTransfer?.types || []).includes('Files');
+addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth++; $('#drop-overlay').hidden = false; });
+addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+addEventListener('dragleave', (e) => { if (!hasFiles(e)) return; depth = Math.max(0, depth - 1); if (!depth) $('#drop-overlay').hidden = true; });
+addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; $('#drop-overlay').hidden = true; const f = e.dataTransfer.files?.[0]; if (f) openFile(f); });
+</script>
+</body>
+</html>

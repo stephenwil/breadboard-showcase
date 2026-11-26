@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "name": "gemini-esp32-bme280-oled",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "top",
+      "splitRails": false
+    },
+    {
+      "size": "full",
+      "rails": "bottom",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "U1",
+      "type": "esp32-devkitc-v4",
+      "at": "e3",
+      "rotation": 0,
+      "props": {
+        "power": "usb",
+        "module": "wroom"
+      }
+    },
+    {
+      "id": "U2",
+      "type": "bme280-3v3",
+      "at": "2:c28",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "U3",
+      "type": "ssd1306-oled",
+      "at": "2:c40",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "from": "2:e29",
+      "to": "2:B-29",
+      "color": "black"
+    },
+    {
+      "id": "W2",
+      "from": "2:B-40",
+      "to": "2:e40",
+      "color": "black"
+    },
+    {
+      "id": "W3",
+      "from": "2:e9",
+      "to": "2:B-9",
+      "color": "black"
+    },
+    {
+      "id": "W4",
+      "from": "a3",
+      "to": "T+3",
+      "color": "orange"
+    },
+    {
+      "id": "W5",
+      "from": "T+28",
+      "to": "2:a28",
+      "color": "orange"
+    },
+    {
+      "id": "W6",
+      "from": "T+41",
+      "to": "2:a41",
+      "color": "orange"
+    },
+    {
+      "id": "W7",
+      "from": "2:a31",
+      "to": "2:a43",
+      "color": "blue"
+    },
+    {
+      "id": "W8",
+      "from": "2:d8",
+      "to": "2:d31",
+      "color": "blue"
+    },
+    {
+      "id": "W9",
+      "from": "2:a30",
+      "to": "2:a42",
+      "color": "yellow"
+    },
+    {
+      "id": "W10",
+      "from": "2:d5",
+      "to": "2:d30",
+      "color": "yellow"
+    }
+  ],
+  "nextWire": 11
+}
