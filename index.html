@@ -83,9 +83,10 @@ footer{color:var(--ink-soft);font-size:.86rem;padding:10px 0 30px}
   <header class="top">
     <p class="brand">Breadboard <span>Bench</span> Showcase</p>
     <nav>
-      <a class="btn primary" href="./bench.html?blank=1">Open a blank bench</a>
+      <a class="btn primary" id="blank-bench" href="/breadboard-bench/bench/?blank=1">Open a blank bench</a>
       <button class="btn" id="load-cart" type="button">Load a cart…</button>
-      <a class="btn" href="https://github.com/stephenwil/breadboard-bench" target="_blank" rel="noopener">MCP server on GitHub</a>
+      <a class="btn" href="/breadboard-bench/">About Breadboard Bench</a>
+      <a class="btn" href="https://github.com/stephenwil/breadboard-showcase" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <input type="file" id="cart-file" accept=".json,.png,application/json,image/png" hidden>
   </header>
@@ -119,18 +120,23 @@ footer{color:var(--ink-soft);font-size:.86rem;padding:10px 0 30px}
     </ol>
   </section>
 
-  <footer>Designs and picture carts are built and checked by <code>scripts/build-carts.mjs</code> using the same model as the MCP server. Pin data comes from manufacturer documentation, and each part's description in the library cites its source.</footer>
+  <footer>Every circuit is checked against the current Breadboard Bench model on each deploy, and the bench you open them in is the one the MCP server ships. Pin data comes from manufacturer documentation, and each part's description in the library cites its source.</footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { parseCartBytes } from './lib/cart.js';
+// The bench is published by the breadboard-bench repo on the same github.io site, so it can fetch these carts.
+// scripts/serve.mjs copies that layout locally.
+const BENCH = '/breadboard-bench/bench/';
+const CATALOG = new URL('./carts.json', location.href).href;
+const benchUrl = (extra) => `${BENCH}?${new URLSearchParams({ catalog: CATALOG, ...extra })}`;
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastTimer;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
 
+$('#blank-bench').href = benchUrl({ blank: '1' });
 let carts = [];
 try {
   const r = await fetch('./carts.json');
@@ -151,7 +157,7 @@ function card(c){
   const checks = s.errors ? `<span class="stat bad">${s.errors} error${s.errors > 1 ? 's' : ''}</span>`
     : s.warnings ? `<span class="stat warn">${s.warnings} warning${s.warnings > 1 ? 's' : ''}</span>`
     : '<span class="stat ok">Checks pass</span>';
-  const open = `./bench.html?cart=${encodeURIComponent(c.cartFile)}`;
+  const open = benchUrl({ cart: new URL(c.cartFile, CATALOG).href });
   const parts = (c.partsList || []).map((p) => `<li><strong>${esc(p.id)}</strong> ${esc(p.name)} <span class="sub">at ${esc(p.at)}${p.to ? `–${esc(p.to)}` : ''}</span></li>`).join('');
   const hints = (c.firmwareHints || []).map((h) => `<li>${esc(h)}</li>`).join('');
   return `<article class="card">
@@ -198,10 +204,11 @@ render();
 // Dropped or picked carts are handed to the bench through sessionStorage.
 async function openFile(file){
   try {
+    const { parseCartBytes } = await import(`${BENCH}lib/cart.js`);
     const design = parseCartBytes(new Uint8Array(await file.arrayBuffer()));
     if (!design) throw new Error(`${file.name} has no Breadboard Bench design in it.`);
     sessionStorage.setItem('bb-dropped-cart', JSON.stringify(design));
-    location.href = './bench.html?dropped=1';
+    location.href = benchUrl({ dropped: '1' });
   } catch (err) {
     toast(err?.message || `Could not read ${file.name}.`);
   }

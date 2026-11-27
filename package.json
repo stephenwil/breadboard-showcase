@@ -1,0 +1,10 @@
+{
+  "name": "breadboard-showcase",
+  "private": true,
+  "description": "Gallery of breadboard circuits designed with the Breadboard Bench MCP server",
+  "scripts": {
+    "carts": "node scripts/build-carts.mjs",
+    "check": "node scripts/check-carts.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

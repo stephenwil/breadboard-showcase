@@ -4,8 +4,11 @@
  * .bb.png picture cart (PNG image with embedded design JSON in an iTXt chunk),
  * verifies round-trip decoding, and refreshes computed stats in carts.json.
  *
+ * The model, cart codec and renderer come from a breadboard-bench checkout (default ../breadboard-bench,
+ * override with BREADBOARD_BENCH), which needs `npm install` for the renderer.
+ *
  * Usage:
- *   BREADBOARD_BENCH=/path/to/breadboard-bench node scripts/build-carts.mjs
+ *   npm run carts
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +17,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BENCH_DIR = process.env.BREADBOARD_BENCH || path.resolve(ROOT, '../breadboard-bench');
 
-const { normalizeDesign, analyze, layoutMetrics, LIBRARY } = await import(pathToFileURL(path.join(ROOT, 'lib/model.js')).href);
-const { decodePngCart } = await import(pathToFileURL(path.join(ROOT, 'lib/cart.js')).href);
+const { normalizeDesign, analyze, layoutMetrics, LIBRARY } = await import(pathToFileURL(path.join(BENCH_DIR, 'src/model.js')).href);
+const { decodePngCart } = await import(pathToFileURL(path.join(BENCH_DIR, 'src/cart.js')).href);
 const { renderPng } = await import(pathToFileURL(path.join(BENCH_DIR, 'src/render.js')).href);
 
 const cartsPath = path.join(ROOT, 'carts.json');
