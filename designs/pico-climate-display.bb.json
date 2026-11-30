@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "name": "Pico Climate Display",
+  "boards": [
+    {
+      "size": "full",
+      "rails": "both",
+      "splitRails": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "U1",
+      "type": "rpi-pico",
+      "at": "c3",
+      "rotation": 0,
+      "props": {
+        "power": "usb"
+      }
+    },
+    {
+      "id": "U2",
+      "type": "dht22",
+      "at": "e40",
+      "rotation": 0,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "at": "a41",
+      "rotation": 0,
+      "props": {
+        "ohms": 10000
+      },
+      "to": "T+41"
+    },
+    {
+      "id": "U3",
+      "type": "ssd1306-oled",
+      "at": "f33",
+      "rotation": 180,
+      "props": {
+        "order": ""
+      }
+    },
+    {
+      "id": "R2",
+      "type": "resistor",
+      "at": "a22",
+      "rotation": 0,
+      "props": {
+        "ohms": 330
+      },
+      "to": "a26"
+    },
+    {
+      "id": "D1",
+      "type": "led",
+      "at": "d26",
+      "rotation": 0,
+      "props": {
+        "color": "green"
+      },
+      "to": "d27"
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "from": "b7",
+      "to": "T+7",
+      "color": "orange"
+    },
+    {
+      "id": "W2",
+      "from": "b5",
+      "to": "T-5",
+      "color": "black"
+    },
+    {
+      "id": "W3",
+      "from": "T+60",
+      "to": "B+60",
+      "color": "orange"
+    },
+    {
+      "id": "W4",
+      "from": "T-62",
+      "to": "B-62",
+      "color": "black"
+    },
+    {
+      "id": "W5",
+      "from": "a40",
+      "to": "T+40",
+      "color": "orange"
+    },
+    {
+      "id": "W6",
+      "from": "a43",
+      "to": "T-43",
+      "color": "black"
+    },
+    {
+      "id": "W7",
+      "from": "b21",
+      "to": "b41",
+      "color": "yellow"
+    },
+    {
+      "id": "W8",
+      "from": "a27",
+      "to": "T-27",
+      "color": "black"
+    },
+    {
+      "id": "W9",
+      "from": "j8",
+      "to": "j30",
+      "color": "blue"
+    },
+    {
+      "id": "W10",
+      "from": "i9",
+      "to": "i31",
+      "color": "yellow"
+    },
+    {
+      "id": "W11",
+      "from": "j32",
+      "to": "B+32",
+      "color": "orange"
+    },
+    {
+      "id": "W12",
+      "from": "j33",
+      "to": "B-33",
+      "color": "black"
+    }
+  ],
+  "nextWire": 13
+}

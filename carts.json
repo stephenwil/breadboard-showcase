@@ -427,5 +427,87 @@
     "firmwareHints": [
       "U1 UART for U2 GPS: Serial1.begin(9600, SERIAL_8N1, 18, 17); (RX pin, then TX pin)."
     ]
+  },
+  {
+    "id": "pico-climate-display",
+    "title": "Raspberry Pi Pico Climate Display",
+    "author": "Breadboard Bench MCP",
+    "mcu": "RP2040",
+    "category": "Environmental Sensing",
+    "tags": [
+      "rpi-pico",
+      "single-board",
+      "dht22",
+      "oled",
+      "led",
+      "mcp-agent"
+    ],
+    "description": "A Raspberry Pi Pico straddling one full-size breadboard, powered over USB. A bare DHT22 reads temperature and humidity on GP17 with a 10 kΩ pull-up to 3.3 V, an SSD1306 OLED sits on I2C0 (GP4 SDA, GP5 SCL), and a green status LED on GP16 has a 330 Ω resistor. The checks confirm that the RP2040 can route I²C to those pins and give Arduino-Pico setup lines. It has 12 straight wires, no crossings and no warnings.",
+    "featured": true,
+    "featuredRank": 7,
+    "boardColor": "cream",
+    "tidy": true,
+    "cartFile": "designs/pico-climate-display.bb.json",
+    "pictureFile": "designs/pico-climate-display.bb.png",
+    "stats": {
+      "boards": 1,
+      "joined": false,
+      "parts": 6,
+      "wires": 12,
+      "errors": 0,
+      "warnings": 0,
+      "crossings": 0,
+      "wiresOverParts": 0,
+      "jsonSizeBytes": 2264,
+      "pngSizeBytes": 100490
+    },
+    "partsList": [
+      {
+        "id": "U1",
+        "type": "rpi-pico",
+        "name": "Pico",
+        "at": "c3",
+        "to": null
+      },
+      {
+        "id": "U2",
+        "type": "dht22",
+        "name": "DHT22",
+        "at": "e40",
+        "to": null
+      },
+      {
+        "id": "R1",
+        "type": "resistor",
+        "name": "R",
+        "at": "a41",
+        "to": "T+41"
+      },
+      {
+        "id": "U3",
+        "type": "ssd1306-oled",
+        "name": "OLED",
+        "at": "f33",
+        "to": null
+      },
+      {
+        "id": "R2",
+        "type": "resistor",
+        "name": "R",
+        "at": "a22",
+        "to": "a26"
+      },
+      {
+        "id": "D1",
+        "type": "led",
+        "name": "LED",
+        "at": "d26",
+        "to": "d27"
+      }
+    ],
+    "firmwareHints": [
+      "U1 I²C bus: Wire.setSDA(4); Wire.setSCL(5); Wire.begin(); (Arduino-Pico core) U3 OLED at 0x3C (some modules use 0x3D).",
+      "U1 reads U2 DHT22 on GPIO17: DHT dht(17, DHT22); dht.begin(); (Adafruit DHT library). Read it at most every 2 s."
+    ]
   }
 ]
